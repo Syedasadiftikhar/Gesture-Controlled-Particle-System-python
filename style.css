@@ -1,0 +1,156 @@
+:root {
+    --bg-color: #050508;
+    --text-color: #ffffff;
+    --accent-color: #00ffcc;
+    --warn-color: #ffaa00;
+    --highlight-color: #ff00cc;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-color);
+    font-family: 'Outfit', sans-serif;
+}
+
+#scene-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+}
+
+/* Show the mirrored webcam nicely */
+#video-wrapper {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    width: 240px;
+    height: calc(240px * 0.75);
+    z-index: 10;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 255, 204, 0.2);
+    background: #000;
+    opacity: 0.85;
+    transition: opacity 0.3s ease, border 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+#video-wrapper:hover {
+    opacity: 1;
+    border: 1px solid rgba(0, 255, 204, 0.5);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 255, 204, 0.4);
+}
+
+#webcam, #output_canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* Mirror both */
+    pointer-events: none;
+}
+
+#output_canvas {
+    z-index: 2;
+}
+
+#loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at center, #11111a 0%, #030305 100%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-color);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), visibility 1s;
+}
+
+#loading-overlay h1 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin-top: 32px;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #00ffcc 0%, #00aaff 50%, #ff00cc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+}
+
+#loading-overlay p {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.loader {
+    width: 72px;
+    height: 72px;
+    border: 4px solid rgba(0, 255, 204, 0.1);
+    border-top: 4px solid var(--accent-color);
+    border-right: 4px solid #ff00cc;
+    border-radius: 50%;
+    animation: spin 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+    box-shadow: 0 0 30px rgba(0, 255, 204, 0.2);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.hidden {
+    opacity: 0 !important;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#hud {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: none;
+}
+
+.hud-item {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(0, 255, 204, 0.3);
+    padding: 10px 20px;
+    border-radius: 8px;
+    color: var(--text-color);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+    border-left: 4px solid var(--warn-color);
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+}
+
+#hand-status {
+    border-left-color: var(--warn-color);
+}
+#gesture-status {
+    border-left-color: var(--accent-color);
+}
+#shape-status {
+    border-left-color: var(--highlight-color);
+}

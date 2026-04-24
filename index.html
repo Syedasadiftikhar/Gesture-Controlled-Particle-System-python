@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gesture-Controlled Particle System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="hud">
+        <div class="hud-item" id="hand-status" style="display:none;">Searching for hands...</div>
+        <div class="hud-item" id="gesture-status" style="display:none;">Gesture: None</div>
+        <div class="hud-item" id="shape-status" style="display:none;">Morphing: Torus</div>
+    </div>
+    
+    <div id="loading-overlay">
+        <div class="loader"></div>
+        <h1 id="loading-text">Initializing AI & Webcam...</h1>
+        <p>Please allow webcam access for the gesture interaction.</p>
+    </div>
+    
+    <div id="video-wrapper">
+        <video id="webcam" autoplay playsinline></video>
+        <canvas id="output_canvas"></canvas>
+    </div>
+    
+    <!-- We will let Three.js create its own canvas, or we just append to body -->
+    <div id="scene-container"></div>
+
+    <!-- Import Map for Three.js -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    
+    <!-- ES Module script -->
+    <script type="module" src="main.js"></script>
+</body>
+</html>

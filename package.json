@@ -1,0 +1,17 @@
+{
+  "name": "gesture-controlled-particle-system",
+  "version": "1.0.0",
+  "description": "Gesture-Controlled Particle System",
+  "main": "main.js",
+  "scripts": {
+    "dev": "http-server .",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.160.0"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
